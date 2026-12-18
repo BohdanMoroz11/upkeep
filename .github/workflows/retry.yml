@@ -146,7 +146,7 @@ jobs:
       - uses: anthropics/claude-code-action@074f3963a45f3e002e58c97dd0ddf472e0146bf5 # v1
         if: steps.prompt.outcome == 'success'
         with:
-          allowed_bots: renovate[bot]
+          allowed_bots: renovate[bot],${{ inputs.app-slug }}[bot]
           claude_code_oauth_token: ${{ secrets.claude-code-oauth-token }}
           github_token: ${{ steps.agent_token.outputs.token }}
           bot_id: ${{ steps.prompt.outputs.bot_id }}

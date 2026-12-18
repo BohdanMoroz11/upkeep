@@ -62,6 +62,18 @@ describe("standalone packaging and workflow contracts", () => {
       expect(doc.on.workflow_call.secrets["app-private-key"].required).toBe(true);
     },
   );
+  it.each(["review", "retry"])(
+    "lets the configured App start the %s agent, since the controller dispatches it",
+    (kind) => {
+      const agent = workflow(`.github/workflows/${kind}.yml`).jobs[kind].steps.find((s: any) =>
+        s.uses?.startsWith("anthropics/claude-code-action@"),
+      );
+      expect(agent.with.allowed_bots.split(",")).toEqual([
+        "renovate[bot]",
+        "${{ inputs.app-slug }}[bot]",
+      ]);
+    },
+  );
   it.each(["review", "retry", "watchdog"])(
     "ships a matching %s event wrapper with explicit secrets",
     (kind) => {

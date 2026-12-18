@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Allow the configured App (`<app-slug>[bot]`) to start the review and retry agents. The watchdog
+  and retry gate dispatch those workflows with the App token, and `claude-code-action` rejected that
+  bot actor, so every automatic re-review failed with no verdict.
+
 ## v0.1.0 — 2026-11-07
 
 Initial extraction from the personal website:
